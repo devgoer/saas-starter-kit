@@ -1,46 +1,62 @@
 [
   {
-    "name": "Create account",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Problem-Solution Fit Analysis",
+    "description": "Systematically validate whether your solution truly addresses a real problem that customers are willing to pay to solve.",
+    "icon": "🎯"
   },
   {
-    "name": "Sign in with Email and Password",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Market Research Framework",
+    "description": "Comprehensive market analysis tools to assess market size, competition, and identify your target customer segments.",
+    "icon": "📊"
   },
   {
-    "name": "Sign in with Magic link",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Customer Discovery Tools",
+    "description": "Structured interview guides and survey templates to gather valuable insights from potential customers.",
+    "icon": "🔍"
   },
   {
-    "name": "Sign in with SAML SSO",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Experiment Management",
+    "description": "Design, track, and analyze validation experiments including landing page tests, prototype feedback, and A/B tests.",
+    "icon": "🧪"
   },
   {
-    "name": "Directory Sync (SCIM)",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Business Model Validation",
+    "description": "Test your revenue streams, pricing strategy, and unit economics before investing in full development.",
+    "icon": "💰"
   },
   {
-    "name": "Update account",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Competitive Analysis",
+    "description": "Map your competitive landscape and identify opportunities for differentiation in the market.",
+    "icon": "⚔️"
   },
   {
-    "name": "Invite users to the team",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Risk Assessment",
+    "description": "Identify and evaluate potential risks and assumptions that could impact your startup's success.",
+    "icon": "⚠️"
   },
   {
-    "name": "Manage team members",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Team Collaboration",
+    "description": "Work together with co-founders, advisors, and team members to validate ideas collectively.",
+    "icon": "👥"
   },
   {
-    "name": "Update team settings",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Expert Feedback Network",
+    "description": "Get feedback from experienced entrepreneurs, investors, and industry experts to refine your ideas.",
+    "icon": "🎓"
   },
   {
-    "name": "Webhooks & Events",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Progress Tracking",
+    "description": "Monitor your validation progress with comprehensive dashboards and actionable insights.",
+    "icon": "📈"
   },
   {
-    "name": "Create team",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s"
+    "name": "Validation Scoring",
+    "description": "Get quantitative scores for different aspects of your idea to make data-driven decisions.",
+    "icon": "📋"
+  },
+  {
+    "name": "Export & Reporting",
+    "description": "Generate professional reports and presentations for investors, partners, and stakeholders.",
+    "icon": "📄"
   }
 ]

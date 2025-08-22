@@ -1,35 +1,47 @@
 import { useTranslation } from 'next-i18next';
+import Link from 'next/link';
 
 import features from './data/features.json';
 
 const FeatureSection = () => {
   const { t } = useTranslation('common');
   return (
-    <section className="py-6 px-2">
-      <div className="flex flex-col justify-center space-y-6">
-        <h2 className="text-center text-4xl font-bold normal-case">
-          {t('features')}
-        </h2>
-        <p className="text-center text-xl">
-          Lorem Ipsum is simply dummy text of the printing and typesetting
-          industry.
-        </p>
+    <section id="features" className="py-20 px-2 bg-gray-50 dark:bg-gray-900">
+      <div className="flex flex-col justify-center space-y-12 max-w-7xl mx-auto">
+        <div className="text-center">
+          <h2 className="text-4xl font-bold normal-case mb-4">
+            Everything You Need to Validate Your Startup Ideas
+          </h2>
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            Our comprehensive validation platform provides all the tools and frameworks 
+            you need to test your assumptions and make data-driven decisions.
+          </p>
+        </div>
         <div className="flex items-center justify-center">
-          <div className="grid grid-cols-1 xl:grid-cols-3 md:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 xl:grid-cols-3 md:grid-cols-2 gap-6">
             {features.map((feature: any, index) => {
               return (
                 <div
-                  className="card-compact card dark:border-gray-200 border border-gray-300"
+                  className="card bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-shadow border-0"
                   key={index}
                 >
-                  <div className="card-body">
-                    <h2 className="card-title">{feature.name}</h2>
-                    <p>{feature.description}</p>
+                  <div className="card-body p-6">
+                    <div className="text-4xl mb-4">{feature.icon}</div>
+                    <h3 className="card-title text-lg font-semibold mb-3">{feature.name}</h3>
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{feature.description}</p>
                   </div>
                 </div>
               );
             })}
           </div>
+        </div>
+        <div className="text-center">
+          <Link
+            href="/auth/join"
+            className="btn btn-primary btn-lg px-8"
+          >
+            Get Started for Free
+          </Link>
         </div>
       </div>
     </section>

@@ -1,14 +1,34 @@
 [
   {
-    "question": "What is BoxyHQ?",
-    "answer": "Enterprise readiness for B2B SaaS, straight out of the box."
+    "question": "What is startup idea validation?",
+    "answer": "Startup idea validation is the process of testing your business assumptions and hypotheses before investing significant time and money into building a product. It helps you understand if there's real market demand for your solution."
   },
   {
-    "question": "What BoxyHQ offers?",
-    "answer": "At BoxyHQ we enable you to add plug-and-play enterprise-ready features to your SaaS product. Show enterprise customers and InfoSec teams you are ready to pass their processes with flying colors. We are open-source and free!"
+    "question": "Why should I validate my startup idea?",
+    "answer": "Validation reduces the risk of building something nobody wants. Studies show that 70% of startups fail because they build products without sufficient market demand. Our platform helps you test your assumptions systematically."
   },
   {
-    "question": "Is BoxyHQ offers developer security tools?",
-    "answer": "We have curated a list of awesome open-source developer security tools.It includes security principles and controls relevant to popular compliance certifications (like ISO27001, SOC2, MVSP, etc.)"
+    "question": "How long does the validation process take?",
+    "answer": "The validation timeline varies depending on your idea's complexity and market. Most entrepreneurs see meaningful insights within 2-4 weeks using our structured framework. The key is to start testing assumptions early and iterate quickly."
+  },
+  {
+    "question": "What if my idea doesn't validate?",
+    "answer": "That's valuable information! Failed validation saves you from wasting resources on a poor market fit. Our platform helps you pivot by identifying what aspects of your idea work and what needs refinement."
+  },
+  {
+    "question": "Do I need technical skills to use the platform?",
+    "answer": "No technical skills required! Our platform is designed for entrepreneurs from all backgrounds. We provide templates, guides, and step-by-step frameworks that anyone can follow."
+  },
+  {
+    "question": "Can I validate multiple ideas simultaneously?",
+    "answer": "Yes! Our Pro and Enterprise plans allow you to validate multiple ideas in parallel. This is particularly useful for serial entrepreneurs or innovation teams exploring various opportunities."
+  },
+  {
+    "question": "What kind of support do you provide?",
+    "answer": "We offer community support for free users, priority support for Pro users, and dedicated account management for Enterprise customers. We also provide expert feedback networks and mentorship connections."
+  },
+  {
+    "question": "How is this different from just doing market research?",
+    "answer": "Traditional market research is often theoretical. Our platform emphasizes experimentation and real customer interaction. We help you build testable hypotheses, design experiments, and measure actual user behavior and feedback."
   }
 ]

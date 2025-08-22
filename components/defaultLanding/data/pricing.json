@@ -1,32 +1,53 @@
 [
   {
-    "amount": "30k",
-    "currency": "USD",
+    "name": "Starter",
+    "amount": "0",
+    "currency": "$",
     "duration": "month",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+    "description": "Perfect for individual entrepreneurs just getting started with idea validation.",
+    "popular": false,
     "benefits": [
-      "Up to 20 users.",
-      "Free storage upto 1GB",
-      "Lifetime validity"
+      "Up to 3 startup ideas",
+      "Basic validation framework",
+      "Customer interview templates",
+      "Progress tracking dashboard",
+      "Community support"
     ]
   },
   {
-    "amount": "120k",
-    "currency": "USD",
+    "name": "Pro",
+    "amount": "29",
+    "currency": "$",
     "duration": "month",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-    "benefits": ["Up to 500 users.", "Storage upto 50GB", "24*7 support"]
+    "description": "For serious entrepreneurs who need advanced validation tools and team collaboration.",
+    "popular": true,
+    "benefits": [
+      "Unlimited startup ideas",
+      "Advanced validation framework",
+      "Experiment management",
+      "Team collaboration (up to 5 members)",
+      "Expert feedback network",
+      "Advanced analytics",
+      "Export & reporting",
+      "Priority support"
+    ]
   },
   {
-    "amount": "350k",
-    "currency": "USD",
+    "name": "Enterprise",
+    "amount": "99",
+    "currency": "$",
     "duration": "month",
-    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+    "description": "For accelerators, incubators, and large teams that need comprehensive validation at scale.",
+    "popular": false,
     "benefits": [
-      "Up to 1000 users.",
-      "Storage upto 100GB",
-      "24*7 support",
-      "Data backups"
+      "Everything in Pro",
+      "Unlimited team members",
+      "Custom validation frameworks",
+      "White-label reports",
+      "API access",
+      "Advanced integrations",
+      "Dedicated account manager",
+      "Custom onboarding"
     ]
   }
 ]

@@ -63,10 +63,14 @@ model User {
   invalid_login_attempts Int       @default(0)
   lockedAt               DateTime?
 
-  teamMembers TeamMember[]
-  accounts    Account[]
-  sessions    Session[]
-  invitations Invitation[]
+  teamMembers         TeamMember[]
+  accounts            Account[]
+  sessions            Session[]
+  invitations         Invitation[]
+  createdIdeas        StartupIdea[]
+  feedbacksGiven      Feedback[]
+  collaboratingIdeas  IdeaCollaborator[]
+  invitedCollaborators IdeaCollaborator[] @relation("InvitedCollaborators")
 }
 
 model Team {
@@ -82,6 +86,7 @@ model Team {
   members         TeamMember[]
   invitations     Invitation[]
   apiKeys         ApiKey[]
+  startupIdeas    StartupIdea[]
 
   @@index([billingId])
 }
@@ -217,4 +222,196 @@ model jackson_ttl {
 
   @@index([expiresAt], map: "_jackson_ttl_expires_at")
   @@ignore
+}
+
+// Startup Idea Validation Models
+
+enum IdeaStage {
+  CONCEPT
+  VALIDATION
+  PROTOTYPE
+  MVP
+  GROWTH
+}
+
+enum Industry {
+  TECHNOLOGY
+  HEALTHCARE
+  FINTECH  
+  ECOMMERCE
+  EDUCATION
+  ENTERPRISE
+  CONSUMER
+  SAAS
+  MARKETPLACE
+  OTHER
+}
+
+enum ValidationStatus {
+  NOT_STARTED
+  IN_PROGRESS  
+  COMPLETED
+  NEEDS_REVISION
+}
+
+enum ExperimentType {
+  LANDING_PAGE
+  USER_INTERVIEW
+  SURVEY
+  AB_TEST
+  PROTOTYPE_TEST
+  COMPETITOR_ANALYSIS
+  MARKET_RESEARCH
+}
+
+enum FeedbackType {
+  EXPERT_REVIEW
+  PEER_FEEDBACK
+  USER_FEEDBACK
+  MENTOR_ADVICE
+}
+
+model StartupIdea {
+  id            String        @id @default(uuid())
+  title         String
+  description   String        @db.Text
+  problemStatement String     @db.Text
+  solutionDescription String  @db.Text
+  targetMarket  String        @db.Text
+  valueProposition String     @db.Text
+  businessModel String?       @db.Text
+  revenueStreams String?      @db.Text
+  keyMetrics    String?       @db.Text
+  
+  stage         IdeaStage     @default(CONCEPT)
+  industry      Industry      @default(OTHER)
+  tags          String[]      @default([])
+  
+  teamId        String
+  createdBy     String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  
+  team          Team          @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  creator       User          @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+  
+  validations   Validation[]
+  experiments   Experiment[]
+  feedbacks     Feedback[]
+  collaborators IdeaCollaborator[]
+  
+  @@index([teamId])
+  @@index([createdBy])
+  @@index([industry])
+  @@index([stage])
+}
+
+model Validation {
+  id                String           @id @default(uuid())
+  ideaId            String
+  name              String
+  description       String?          @db.Text
+  status            ValidationStatus @default(NOT_STARTED)
+  
+  // Problem-Solution Fit
+  problemValidation Json?
+  solutionValidation Json?
+  
+  // Market Analysis
+  marketSize        Json?
+  competitorAnalysis Json?
+  targetCustomers   Json?
+  
+  // Business Model
+  revenueModel      Json?
+  costStructure     Json?
+  pricingStrategy   Json?
+  
+  // Risk Assessment
+  risks             Json?
+  assumptions       Json?
+  
+  score             Float?           @default(0)
+  completedAt       DateTime?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  
+  idea              StartupIdea      @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+  
+  @@index([ideaId])
+  @@index([status])
+}
+
+model Experiment {
+  id            String         @id @default(uuid())
+  ideaId        String
+  name          String
+  description   String?        @db.Text
+  type          ExperimentType
+  hypothesis    String         @db.Text
+  methodology   String         @db.Text
+  
+  // Experiment Setup
+  targetSample  Int?
+  duration      Int?           // days
+  successCriteria String?      @db.Text
+  
+  // Results
+  results       Json?
+  conclusion    String?        @db.Text
+  dataCollected Json?
+  
+  status        ValidationStatus @default(NOT_STARTED)
+  startDate     DateTime?
+  endDate       DateTime?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  
+  idea          StartupIdea    @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+  
+  @@index([ideaId])
+  @@index([type])
+  @@index([status])
+}
+
+model Feedback {
+  id            String       @id @default(uuid())
+  ideaId        String
+  providerId    String
+  type          FeedbackType
+  title         String
+  content       String       @db.Text
+  rating        Int?         // 1-5 scale
+  isPublic      Boolean      @default(false)
+  
+  // Structured feedback fields
+  strengths     String[]     @default([])
+  weaknesses    String[]     @default([])
+  suggestions   String[]     @default([])
+  
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  
+  idea          StartupIdea  @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+  provider      User         @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  
+  @@index([ideaId])
+  @@index([providerId])
+  @@index([type])
+}
+
+model IdeaCollaborator {
+  id        String   @id @default(uuid())
+  ideaId    String
+  userId    String
+  role      String   @default("COLLABORATOR") // COLLABORATOR, ADVISOR, REVIEWER
+  invitedBy String
+  createdAt DateTime @default(now())
+  
+  idea      StartupIdea @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  inviter   User        @relation("InvitedCollaborators", fields: [invitedBy], references: [id])
+  
+  @@unique([ideaId, userId])
+  @@index([userId])
 }

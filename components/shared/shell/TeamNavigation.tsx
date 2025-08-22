@@ -1,4 +1,4 @@
-import { Cog6ToothIcon, CodeBracketIcon } from '@heroicons/react/24/outline';
+import { Cog6ToothIcon, CodeBracketIcon, LightBulbIcon } from '@heroicons/react/24/outline';
 import { useTranslation } from 'next-i18next';
 import NavigationItems from './NavigationItems';
 import { NavigationProps, MenuItem } from './NavigationItems';
@@ -12,6 +12,12 @@ const TeamNavigation = ({ slug, activePathname }: NavigationItemsProps) => {
 
   const menus: MenuItem[] = [
     {
+      name: 'Startup Ideas',
+      href: `/teams/${slug}/ideas`,
+      icon: LightBulbIcon,
+      active: activePathname?.includes(`/teams/${slug}/ideas`),
+    },
+    {
       name: t('all-products'),
       href: `/teams/${slug}/products`,
       icon: CodeBracketIcon,
@@ -23,7 +29,8 @@ const TeamNavigation = ({ slug, activePathname }: NavigationItemsProps) => {
       icon: Cog6ToothIcon,
       active:
         activePathname?.startsWith(`/teams/${slug}`) &&
-        !activePathname.includes('products'),
+        !activePathname.includes('products') &&
+        !activePathname.includes('ideas'),
     },
   ];
 
